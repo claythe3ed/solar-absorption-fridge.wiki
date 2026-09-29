@@ -1,50 +1,47 @@
-# Solar Absorption Fridge — Wiki
+# Solar Absorption Fridge Wiki
 
-Welcome. This wiki documents the design, theory, and construction of a 
-solar-powered NH₃-H₂O absorption refrigerator for off-grid household use 
-in Sudan and similar climates.
+This wiki documents the current engineering study for a solar-heated ammonia-water absorption refrigerator intended for off-grid household cooling in Sudan. It is a design and modeling project, not a construction-approved pressure-vessel package.
 
-## Quick Navigation
+## Navigation
 
-| Page | Purpose |
+| Page | Covers |
 |---|---|
-| [1. Design Overview](Design-Overview) | What we're building and why |
-| [2. Thermodynamic Model](Thermodynamic-Model) | The physics behind the cycle |
-| [3. Component Specifications](Component-Specifications) | Dimensions and specs |
-| [4. Solar Collector (CPC)](Solar-Collector) | Non-tracking concentrator design |
-| [5. CAD Models](CAD-Models) | 3D models and scripts |
-| [6. Build Guide](Build-Guide) | Step-by-step construction |
-| [7. Bill of Materials](Bill-of-Materials) | Procurement list with prices |
-| [8. Validation & Testing](Validation) | Numerical and experimental checks |
-| [9. Safety](Safety) | Ammonia handling protocols |
-| [10. References](References) | Papers and books |
-| [11. FAQ](FAQ) | Common questions |
+| [Design Overview](Design-Overview) | Purpose, cycle arrangement, baseline targets, project layout |
+| [Thermodynamic Model](Thermodynamic-Model) | Property models, cycle equations, validation limits |
+| [Component Specifications](Component-Specifications) | Published dimensions and manufacturing targets |
+| [Solar Collector](Solar-Collector) | CPC sizing assumptions and unresolved optical/thermal questions |
+| [CAD Models](CAD-Models) | FreeCAD scripts, exports, and current model gaps |
+| [Build Guide](Build-Guide) | Reproducible software workflow and engineering hold points |
+| [Bill of Materials](Bill-of-Materials) | Current quantities, indicative prices, and conflicts |
+| [Validation](Validation) | What has been run, what passed, and what remains unverified |
+| [Safety](Safety) | Ammonia and pressure-system hazards and required review |
+| [References](References) | Literature cited by the repository |
+| [FAQ](FAQ) | Scope and common questions |
 
-## At a Glance
+## Baseline at a glance
 
-| Parameter | Value |
-|---|---|
-| Cooling capacity | 200 W |
-| Cold box | 150 L, 2–8 °C |
-| COP | 0.424 |
-| Working pair | NH₃ (refrigerant) + H₂O (absorbent) |
-| Generator temperature | 135 °C (solar) |
-| Condenser temperature | 40 °C (air) |
-| High-side pressure | 15.55 bar |
-| Low-side pressure | 2.36 bar |
-| Solar collector | CPC, 1.59 m² aperture |
-| Location target | Sudan, 15°N |
+| Parameter | Repository baseline |
+|---|---:|
+| Cooling load | 200 W |
+| Cold-box volume | 150 L |
+| Target box temperature | 2-8 C |
+| Evaporator temperature | -15 C |
+| Condenser temperature | 40 C |
+| Generator temperature | 135 C |
+| Absorber temperature | 30 C |
+| Working pair | NH3 refrigerant / water absorbent |
+| High / low pressure | 15.545 / 2.361 bar |
+| Cycle COP | 0.424 |
+| Solar aperture area | 1.593 m2 (calculated target) |
 
-## Key Achievement
+These are model/design values from `src/thermo/cycle_model.py`, `src/geometry/solar_collector.py`, and `docs/DESIGN_SUMMARY.md`. They are not measured prototype performance.
 
-CoolProp does not include a binary interaction pair for NH₃-H₂O. 
-This project documents the gap and provides a validated 
-Ziegler-Trepp alternative:
+## Current status
 
-- [CoolProp Issue #341 comment](https://github.com/CoolProp/CoolProp/issues/341#issuecomment-5782035587)
-- `src/thermo/ziegler_trepp_props.py` in the repository
+The cycle script reproduces the documented baseline in the project validation environment, and a baseline regression test exists. The recorded comparison supports the pure-fluid saturation check to a maximum temperature difference of 0.63 C at the sampled pressures. The saved teqp mixture-VLE run did not converge at the tested points. No prototype or experimental performance result is present in the repository.
 
-## Status
+The tracked CAD builder does not yet produce the CPC model expected by the assembly script, and the tracked CAD coils are simple rings rather than continuous helical tubing. Some newer FreeCAD drawing and OpenFOAM files may exist only in a developer's local worktree; they are not automatically part of the tracked design baseline.
 
-**Design: Complete** — CAD, P&ID, thermodynamics, and BOM ready. 
-**Prototype: Not yet built** — awaiting workshop phase.
+## Source of truth
+
+For calculated cycle inputs and outputs, see `src/thermo/cycle_model.py`. For component targets, see `docs/DESIGN_SUMMARY.md` and `docs/COMPONENT_SPECS.md`. If this wiki and those files disagree, record the discrepancy and resolve the source documents rather than silently treating either value as verified.
